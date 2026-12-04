@@ -844,7 +844,7 @@ class facturacionService
             'fk_tipo_documento'=>1,
             'id_documento'=>$idFactura,
             'fk_tipo_tercero'=>1,
-            'id_tercero'=>is_numeric((int)$factura->idcliente),
+            'id_tercero'=>(int)$factura->idcliente>0 ? (int)$factura->idcliente : null,
             'fk_caja'=>$factura->idcaja,
             'fk_usuario'=>$factura->idvendedor,
             'naturaleza'=>'I',
