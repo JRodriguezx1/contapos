@@ -228,7 +228,7 @@ class almacencontrolador{
     if($_SERVER['REQUEST_METHOD'] !== 'POST' ) //para exportar a excel productos
       return;
     if(!isset($_POST['downexcel']))
-      return; 
+      return;
     $excelproductos = productos::formatExportExcel();
     exportService::exportproducts($excelproductos, 'excelproductos');
   }
