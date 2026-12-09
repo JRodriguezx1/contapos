@@ -34,6 +34,8 @@
     let tarifas:{id:string, idcliente:string, nombre:string, valor:string}[] = []; 
     let indexcarrito:number, nombretarifa:string|undefined='', tipoventa:string="Contado";
     let printerBT:string = getParam.impresora_principal_de_CAJA_para_Android_por_BT.valor_final;
+    const copiasBT = Number(getParam.numero_copias_Printer_Bt_android.valor_final);
+    const copiasPrinterBTAndroid:number = Number.isInteger(copiasBT) && copiasBT > 0 ? copiasBT : 1;
     let viewTasaCambio:string = getParam.mostrar_tasa_de_cambio_de_divisa.valor_final;
 
     const constImp: {[key:string]: number} = {};
@@ -707,7 +709,7 @@
       if(printerBT === '1'){  //solo aplica para impresora principal si es android
         const builder = new InvoiceTicketBuilder2(datainvoice);
         const ticket = await builder.generate(true); //true para version buffer bytes
-        const multipleTickets = repeatTicket(ticket, 3);
+        const multipleTickets = repeatTicket(ticket, copiasPrinterBTAndroid);
         const base64 = bytesToBase64(multipleTickets);
         //const url = `intent://base64,${base64}#Intent;scheme=rawbt;package=ru.a4024.rawbtprinter;end;`;
         //const url = `intent://base64,${base64}#Intent;scheme=rawbt;package=ru.a4024.rawbtprinter;end;`;
