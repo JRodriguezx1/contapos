@@ -107,7 +107,7 @@
           </div>
         </div>
 
-        <div class="form-field sm:col-span-2">
+        <div class="form-field">
           <label for="idEmisorCaja">Emisor</label>
           <div class="form-input">
             <span><i class="fa-solid fa-id-card-clip"></i></span>
@@ -115,6 +115,18 @@
               <option value="" selected> <?php echo $negocio->negocio;?> </option>
               <?php foreach($emisores as $value): ?>
                 <option value="<?php echo $value->id;?>"><?php echo $value->nombre;?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="idPrinterCaja">Impresora</label>
+          <div class="form-input">
+            <span><i class="fa-solid fa-id-card-clip"></i></span>
+            <select id="idPrinterCaja" name="idPrinterCaja">
+              <?php foreach($impresoras as $index => $value): ?>
+                <option value="<?php echo $value->id;?>" ><?php echo $value->nombre;?></option>
               <?php endforeach; ?>
             </select>
           </div>

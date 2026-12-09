@@ -119,19 +119,19 @@
         </div>
         <!-- Espaciado de papel en factura -->
         <div>
-        <label for="espaciado_de_papel" class="block text-xl font-semibold text-gray-900 mb-1 mt-5 lg:mt-0">
-            Espaciado de papel
-        </label>
-        <span class="block mb-1 text-sm text-gray-500">
-            Ingrese el espaciado del papel (Ejemplo: POS 58 mm -- 22 / POS 80 mm -- 38 mm)
-        </span>
-        <input 
-            type="number" 
-            id="espaciado_de_papel" 
-            name="espaciado_de_papel" 
-            placeholder="Ingrese el espacio del papel"
-            class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:border-indigo-600 block w-full p-2.5 h-14 text-xl focus:outline-none focus:ring-1 hover:border-indigo-500"
-        >
+            <label for="espaciado_de_papel" class="block text-xl font-semibold text-gray-900 mb-1 mt-5 lg:mt-0">
+                Espaciado de papel
+            </label>
+            <span class="block mb-1 text-sm text-gray-500">
+                Ingrese el espaciado del papel (Ejemplo: POS 58 mm -- 22 / POS 80 mm -- 38 mm)
+            </span>
+            <input 
+                type="number" 
+                id="espaciado_de_papel" 
+                name="espaciado_de_papel" 
+                placeholder="Ingrese el espacio del papel"
+                class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:border-indigo-600 block w-full p-2.5 h-14 text-xl focus:outline-none focus:ring-1 hover:border-indigo-500"
+            >
         </div>
         <!-- Mostrar método de pago en factura -->
         <div class="flex flex-col gap-2">
@@ -299,6 +299,25 @@
                 <option value="6" <?php echo $conflocal['medida_de_fuente_de_los_productos_en_factura']->valor_final == 6?'selected':''; ?>>T3 bold</option>
                 <option value="7" <?php echo $conflocal['medida_de_fuente_de_los_productos_en_factura']->valor_final == 7?'selected':''; ?>>T4 normal</option>
                 <option value="8" <?php echo $conflocal['medida_de_fuente_de_los_productos_en_factura']->valor_final == 8?'selected':''; ?>>T4 bold</option>
+            </select>
+        </div>
+
+        <!-- Copias para impresion por BT ANdroid -->
+        <div>
+            <label for="numeroCopiasPrinterBtAndroid" class="block text-xl font-semibold text-gray-900 mb-1 mt-5 lg:mt-0">
+                Copias de impresora BT Android
+            </label>
+            <span class="block mb-1 text-sm text-gray-500">
+                Numero de copias de impresora por bluetooht en Android 
+            </span>
+            <select
+                id="numeroCopiasPrinterBtAndroid"
+                name="numero_copias_Printer_Bt_android"
+                class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:border-indigo-600 block w-full p-2.5     h-14 text-xl focus:outline-none focus:ring-1 hover:border-indigo-500"
+            >
+                <option value="1" <?php echo $conflocal['numero_copias_Printer_Bt_android']->valor_final == 1?'selected':''; ?>>1 Copia</option>
+                <option value="2" <?php echo $conflocal['numero_copias_Printer_Bt_android']->valor_final == 2?'selected':''; ?>>2 Copias</option>
+                <option value="3" <?php echo $conflocal['numero_copias_Printer_Bt_android']->valor_final == 3?'selected':''; ?>>3 Copias</option>
             </select>
         </div>
 

@@ -42,7 +42,13 @@
                 <label class="formulario__label !text-lg" for="caja">Caja</label>
                 <select id="caja" class="bg-white border border-slate-300 text-slate-900 rounded-xl block w-full p-2 h-13 text-lg focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500" name="caja" required>
                   <?php foreach($cajas as $index => $value):?>
-                    <option value="<?php echo $value->id;?>" data-idfacturador="<?php echo $value->idtipoconsecutivo;?>" data-idemisor="<?php echo $value->idemisor;?>"><?php echo $value->nombre;?></option>
+                    <option 
+                      value="<?php echo $value->id;?>" 
+                      data-idfacturador="<?php echo $value->idtipoconsecutivo;?>"
+                      data-idemisor="<?php echo $value->idemisor;?>"
+                      data-idprintercaja="<?php echo $value->idprintercaja;?>"
+                    ><?php echo $value->nombre;?>
+                    </option>
                   <?php endforeach; ?>
                 </select>
               </div>

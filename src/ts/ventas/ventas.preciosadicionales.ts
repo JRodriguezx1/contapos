@@ -55,8 +55,10 @@
     const comision = inputComisionProducto.value.trim();
     const seleccionado = document.querySelector('.inputprecioadicional:checked') as HTMLInputElement;
     const inputPrecioLibre = document.querySelector('#precioLibre') as HTMLInputElement;
+    const anotacion = document.querySelector('#anotacion') as HTMLTextAreaElement;
+
     if(producto != undefined && comision!=='' && !Number.isNaN(Number(comision))){  //ajustar porcentaje de comision a producto
-      producto.percentcomision = Number(comision);
+      //producto.percentcomision = Number(comision);
       //actualizar el carrito con el nuevo valor de comision
       const unitem:CarritoItem|undefined = (POS.carrito as CarritoItem[])?.find(x=>x.idproducto == producto?.id);
       if(unitem!=undefined)unitem.percentcomision = Number(comision);
@@ -65,6 +67,7 @@
     document.removeEventListener("click", POS.cerrarDialogoExterno);
     const precioLibre = obtenerNumero(inputPrecioLibre);
     const prioridadValor = precioLibre!=null?precioLibre:seleccionado?.checked?seleccionado.value:producto?.precio_venta;
+    if(productoConfigurado)productoConfigurado.anotacion = anotacion.value!;
     filtrarInsumos(productoConfigurado); //esta en app.ts
     if(producto != undefined)POS.actualizarCarrito(producto.id, cantidadTotal==0?1:cantidadTotal, true, true, prioridadValor+'', productoConfigurado);
   });
@@ -358,17 +361,16 @@
     const idInsumo = Number(tarjeta.dataset.idinsumo);
     const insumo = productoConfigurado?.insumos?.find(i => Number(i.id_subproducto) === idInsumo);
 
-    if (!insumo) return;
+    if(!insumo)return;
 
     insumo.seleccionado = checkbox.checked ? '1' : '0';
 
     // 🔥 Obtener la tarjeta
     const badge = tarjeta?.querySelector(".badge-precio-extra");
-    const contenedorCantidad =
-        tarjeta?.querySelector(".contenedor-cantidad");
-    if (!tarjeta) return;
+    const contenedorCantidad = tarjeta?.querySelector(".contenedor-cantidad");
+    if(!tarjeta)return;
 
-    if (checkbox.checked) {
+    if(checkbox.checked){
         tarjeta.classList.add("border-indigo-400", "bg-indigo-50", "ring-2", "ring-indigo-100", "shadow-md", "scale-[1.01]");
 
         badge?.classList.add("scale-110");
@@ -377,7 +379,7 @@
         
         contenedorCantidad?.classList.remove("max-h-0", "opacity-0", "mt-0");
         contenedorCantidad?.classList.add("max-h-40", "opacity-100", "mt-5");
-    } else {
+    }else{
         tarjeta.classList.remove("border-indigo-400", "bg-indigo-50", "ring-2", "ring-indigo-100", "shadow-md", "scale-[1.01]");
         contenedorCantidad?.classList.remove( "max-h-40", "opacity-100", "mt-5");
         contenedorCantidad?.classList.add( "max-h-0", "opacity-0", "mt-0");
@@ -411,9 +413,9 @@
     abrirDialogo(elementProduct: HTMLElement) {
       (document.querySelector('#textCardProduct') as HTMLParagraphElement).textContent = elementProduct.querySelector('.card-producto')?.textContent??'';
       miDialogoPreciosAdicionales.showModal();
-        const inputPrecioLibre = document.querySelector('#precioLibre') as HTMLInputElement;
+      const inputPrecioLibre = document.querySelector('#precioLibre') as HTMLInputElement;
 
-    if(inputPrecioLibre)inputPrecioLibre.value = "";
+      if(inputPrecioLibre)inputPrecioLibre.value = "";
       cantidadTotal = 0;
       textCantidadCalculada.textContent = '0';
       lastOperation.textContent = '0';

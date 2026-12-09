@@ -23,6 +23,11 @@ class EscPosBuilder {
         this.normalSize();
     }
 
+    clear(): void {
+        this.bytes = [];
+        this.content = '';
+    }
+
     text(text: string = '') {
         const encoder = new TextEncoder();
         const encoded = encoder.encode(text);
@@ -315,6 +320,7 @@ class InvoiceTicketBuilder extends EscPosBuilder {
     constructor(invoice: DataInvoice) {
         super();
         this.reset();
+        this.clear();
         this.invoice = invoice;
     }
 
@@ -445,6 +451,10 @@ class InvoiceTicketBuilder2 extends EscPosBuilder {
         this.reset();
         this.invoice = invoice;
     }
+
+    generate(buildBytes: true): Promise<Uint8Array>;
+    generate(buildBytes: false): Promise<string>;
+    generate(buildBytes: boolean): Promise<string | Uint8Array>;
 
     async generate(buildBytes:boolean):Promise<string | Uint8Array> {
         await this.header();

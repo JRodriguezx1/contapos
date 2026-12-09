@@ -10,6 +10,7 @@
         id:string,
         idemisor:string,
         idtipoconsecutivo: string,
+        idprintercaja: string,
         nombre: string,
         negocio: string
       };
@@ -58,7 +59,7 @@
       $('#idtipoconsecutivo').val(unacaja?.idtipoconsecutivo??'');
       $('#negociogestioncaja').val(1);
       $('#idEmisorCaja').val(unacaja?.idemisor??'');
-      
+      $('#idPrinterCaja').val(unacaja?.idprintercaja??'');
       indiceFila = (tablaCajas as any).row((e.target as HTMLElement).closest('tr')).index();
       miDialogoCaja.showModal();
       document.addEventListener("click", cerrarDialogoExterno);
@@ -77,6 +78,7 @@
           datos.append('id', unacaja?.id?unacaja?.id:'');
           datos.append('idemisor', $('#idEmisorCaja').val()as string);
           datos.append('idtipoconsecutivo', $('#idtipoconsecutivo').val()as string);
+          datos.append('idprintercaja', $('#idPrinterCaja').val()as string);
           datos.append('nombre', $('#nombrecaja').val()as string);
           datos.append('negocio', $('#negociogestioncaja').val()as string);
           try {
@@ -105,10 +107,13 @@
                   /// actualizar el arregle de cajas ///
                   cajas.forEach(a=>{if(a.id == unacaja?.id)a = Object.assign(a, resultado.caja[0]);});
                   const datosActuales = (tablaCajas as any).row(indiceFila+=info.start).data();
-                  /*CAJA*/      datosActuales[1] = resultado.caja[0].nombre;
-                  /*FACT AUTO*/ datosActuales[2] = $('#idtipoconsecutivo option:selected').text();
-                  /*SEDE*/   datosActuales[3] = $('#negociogestioncaja option:selected').text();
-                  /*EMISOR*/   datosActuales[4] = $('#idEmisorCaja option:selected').text();
+                  /*CAJA*/      datosActuales[1] = `<span class="table-entity">
+                                                      <span class="table-entity__icon"><i class="fa-solid fa-cash-register"></i></span>
+                                                      <span>${resultado.caja[0].nombre}</span>
+                                                    </span>`;
+                  /*FACT AUTO*/ datosActuales[2] = `<span class="table-badge table-badge--neutral">${$('#idtipoconsecutivo option:selected').text()}</span>`;
+                  /*SEDE*/   datosActuales[3] = `<span class="table-badge table-badge--info">${$('#negociogestioncaja option:selected').text()}</span>`;
+                  /*EMISOR*/   datosActuales[4] = `<span class="table-badge table-badge--primary">${$('#idEmisorCaja option:selected').text()}</span>`;
                   (tablaCajas as any).row(indiceFila).data(datosActuales).draw();
                   (tablaCajas as any).page(info.page).draw('page'); //me mantiene la pagina actual
                 }

@@ -25,6 +25,7 @@
               <th>Estacion</th>
               <th>Mm</th>
               <th>Estado</th>
+              <th>Copias</th>
               <th class="accionesth">Acciones</th>
           </tr>
       </thead>
@@ -42,10 +43,13 @@
               <td><span class="table-badge table-badge--neutral"><?php echo htmlspecialchars((string)($value->estacion ?? ''), ENT_QUOTES, 'UTF-8'); ?></span></td>
               <td><span class="table-badge table-badge--warning"><?php echo htmlspecialchars((string)($value->mm ?? ''), ENT_QUOTES, 'UTF-8'); ?> mm</span></td>
               <td><span class="table-status <?php echo $value->estado==1?'table-status--success':'table-status--danger';?>"><?php echo $value->estado==1?'Activa':'Inactiva';?></span></td>
+              <td><span class="table-badge table-badge--neutral"><?php echo htmlspecialchars((string)($value->copias ?? ''), ENT_QUOTES, 'UTF-8'); echo $value->copias>1?' Copias':' Copia'; ?></span></td>
               <td class="accionestd">
                 <div class="acciones-btns" id="<?php echo htmlspecialchars((string)($value->id ?? ''), ENT_QUOTES, 'UTF-8'); ?>" data-impresora="<?php echo htmlspecialchars((string)($value->nombre ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
                     <button class="btn-md btn-turquoise editarImpresora"><i class="fa-solid fa-pen-to-square" title="Actualizar punto de impresion"></i></button>
-                    <button class="btn-md btn-red eliminarImpresora" title="Eliminar Impresora"><i class="fa-solid fa-trash-can"></i></button>
+                    <?php if($index>0): ?>
+                      <button class="btn-md btn-red eliminarImpresora" title="Eliminar Impresora"><i class="fa-solid fa-trash-can"></i></button>
+                    <?php endif; ?>
                 </div>
               </td>
           </tr>
@@ -96,6 +100,13 @@
                 <div class="form-input">
                   <span><i class="fa-solid fa-desktop"></i></span>
                   <input id="estacion" type="text" placeholder="Estacion de trabajo" name="estacion" value="" required>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="copias">Copias</label>
+                <div class="form-input">
+                  <span><i class="fa-solid fa-desktop"></i></span>
+                  <input id="copias" type="text" placeholder="Numero de copias de impresion" name="copias" value="" oninput="this.value = parseInt(this.value.replace(/[^\d.,]/g, '').replace(/[,.]/g, '')||0)" required>
                 </div>
             </div>
         </div>

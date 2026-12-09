@@ -4,7 +4,7 @@ namespace App\Models\configuraciones;
 
 class deviceprinter extends \App\Models\ActiveRecord{
     protected static $tabla = 'deviceprinter';
-    protected static $columnasDB = ['id', 'nombre', 'nombrecompartido', 'estacion', 'mm', 'estado'];
+    protected static $columnasDB = ['id', 'nombre', 'nombrecompartido', 'estacion', 'mm', 'copias', 'estado'];
     
     public function __construct($args = []){
         $this->id = $args['id']??null;
@@ -13,6 +13,7 @@ class deviceprinter extends \App\Models\ActiveRecord{
         $this->estacion = $args['estacion']??1;
         $this->mm = $args['mm']??48;
         $this->estado = $args['estado']??1;
+        $this->copias = $args['copias']??1;
         $this->created_at = $args['created_at']??'';
     }
 
@@ -39,6 +40,13 @@ class deviceprinter extends \App\Models\ActiveRecord{
             self::$alertas['error'][] = "El ancho del papel debe ser un numero entre 1 y 200 mm";
         }else{
             $this->mm = $mm;
+        }
+
+        $copias = filter_var($this->copias, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1, 'max_range'=>10]]);
+        if($copias === false){
+            self::$alertas['error'][] = "El numero copias debe estar entre 1 a 10";
+        }else{
+            $this->copias = $copias;
         }
 
         return self::$alertas;

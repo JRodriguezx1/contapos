@@ -132,6 +132,7 @@
               costo: productoConfigurado?.precio_compra!,
               valorunidad: Number(productoConfigurado?.precio_venta),
               nombreproducto: productoConfigurado?.nombre!,
+              anotacion: '',
               rendimientoestandar: productoConfigurado?.rendimientoestandar!,
               cantidad: 1,
               stock: 1,

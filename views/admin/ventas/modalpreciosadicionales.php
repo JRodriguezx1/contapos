@@ -37,31 +37,19 @@
             <div class="relative mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
                 <div class="flex items-center gap-4">
                     <!-- Icono -->
-                    <div
-                        class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-100 via-white to-indigo-50 border border-indigo-100 shadow-md">
-
-                        <span
-                            class="material-symbols-outlined text-[34px] text-indigo-600">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-100 via-white to-indigo-50 border border-indigo-100 shadow-md">
+                        <span class="material-symbols-outlined text-[34px] text-indigo-600">
                             inventory_2
                         </span>
                     </div>
-
                     <!-- InformaciÃƒÂ³n -->
                     <div class="flex-1">
                         <!-- <p
                             class="uppercase tracking-[0.25em] text-xs font-bold text-indigo-600">
                             ConfiguraciÃƒÂ³n
                         </p> -->
-
-                        <h3
-                            class="mt-1 text-3xl font-bold text-slate-800">
-                            Configurar producto
-                        </h3>
-
-                        <p
-                            id="textCardProduct"
-                            class="mt-2 text-lg text-slate-500 font-medium">
-                        </p>
+                        <h3 class="mt-1 text-3xl font-bold text-slate-800">Configurar producto</h3>
+                        <p id="textCardProduct" class="mt-2 text-lg text-slate-500 font-medium"></p>
                     </div>
                 </div>
                 <button id="btnCerrarPreciosAdicionales" class="absolute top-4 right-4 h-10 w-10 rounded-full flex items-center justify-center text-slate-500  hover:bg-red-50  hover:text-red-600 transition">
@@ -78,12 +66,8 @@
                     <span class="material-symbols-outlined text-indigo-600 text-4xl">
                         payments
                     </span>
-
                     <div>
-                        <h4 class="text-2xl font-bold text-slate-800">
-                            Seleccionar precio
-                        </h4>
-
+                        <h4 class="text-2xl font-bold text-slate-800">Seleccionar precio</h4>
                         <p class="text-slate-500 text-lg leading-7">
                             Elija uno de los precios disponibles o registre un precio libre.
                         </p>
@@ -196,15 +180,10 @@
                     <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
                         <!-- Encabezado -->
                         <div class="flex items-center gap-3 mb-4">
-                            <span class="material-symbols-outlined text-indigo-600 text-4xl">
-                                calculate
-                            </span>
+                            <span class="material-symbols-outlined text-indigo-600 text-4xl">calculate</span>
 
                             <div>
-                                <h5 class="text-2xl font-bold text-slate-800">
-                                    Calculadora de cantidades
-                                </h5>
-
+                                <h5 class="text-2xl font-bold text-slate-800">Calculadora de cantidades</h5>
                                 <p class="text-slate-500 text-lg leading-7">
                                     Sume o reste cantidades antes de agregarlas al producto.
                                 </p>
@@ -235,7 +214,6 @@
                                     id="operationSum"
                                     type="button"
                                     class="w-14 h-14 rounded-xl border border-slate-300 bg-white hover:bg-indigo-50 hover:border-indigo-400 transition">
-
                                     <i class="fa-solid fa-plus text-xl text-indigo-600"></i>
                                 </button>
 
@@ -243,7 +221,6 @@
                                     id="operationLess"
                                     type="button"
                                     class="w-14 h-14 rounded-xl border border-slate-300 bg-white hover:bg-indigo-50 hover:border-indigo-400 transition">
-
                                     <i class="fa-solid fa-minus text-xl text-indigo-600"></i>
                                 </button>
 
@@ -251,7 +228,6 @@
                                     id="reset"
                                     type="button"
                                     class="w-14 h-14 rounded-xl border border-red-200 bg-white hover:bg-red-50 transition">
-
                                     <i class="fa-solid fa-power-off text-xl text-red-500"></i>
                                 </button>
                             </div>
@@ -263,25 +239,15 @@
                                 Operaciones
                             </p>
 
-                            <p
-                                id="lastOperation"
-                                class="mt-3 text-center text-xl font-semibold text-slate-700 min-h-[32px]">
+                            <p id="lastOperation" class="mt-3 text-center text-xl font-semibold text-slate-700 min-h-[32px]">
                                 0
                             </p>
                         </div>
 
                         <!-- Resultado -->
                         <div class="mt-6 rounded-xl bg-emerald-50 border border-emerald-200 p-5">
-                            <p class="text-center uppercase tracking-[0.20em] text-base font-bold text-emerald-700">
-                                Resultado
-                            </p>
-
-                            <p
-                                id="textCantidadCalculada"
-                                class="mt-2 text-center text-6xl font-bold text-emerald-700">
-
-                                0
-                            </p>
+                            <p class="text-center uppercase tracking-[0.20em] text-base font-bold text-emerald-700">Resultado</p>
+                            <p id="textCantidadCalculada" class="mt-2 text-center text-6xl font-bold text-emerald-700">0</p>
                         </div>
                     </div>
 
@@ -295,10 +261,7 @@
                     </span>
 
                     <div>
-                        <h4 class="text-2xl font-bold text-slate-800">
-                            Configurar variaciones
-                        </h4>
-
+                        <h4 class="text-2xl font-bold text-slate-800">Configurar variaciones</h4>
                         <p class="text-slate-500 text-lg leading-7">
                             Personalice los insumos incluidos y seleccione las variaciones del producto.
                         </p>
@@ -307,8 +270,10 @@
                 <!-- Lista de precios -->
                 <div id="listaInsumos" class="space-y-3 blockInputRadio"> </div>
             </div>
+
+            <!-- Anotacion del producto -->
             <div class="contenido3 accordion_tab_content">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 mb-6">
+                <div class="rounded-2xl border border-slate-200 p-5 mb-6">
                     <div class="flex items-start gap-4">
                         <span class="material-symbols-outlined flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 text-4xl shadow-sm">
                             edit_note
@@ -326,64 +291,29 @@
                             </p>
                         </div>
                     </div>
-                </div>
 
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
-                        <span class="material-symbols-outlined flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 text-3xl">
-                            sticky_note_2
-                        </span>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <label for="anotacion" class="block mb-2 text-lg font-bold text-slate-700">Anotaci&oacute;n</label>
+                        <textarea
+                            id="anotacion"
+                            rows="4"
+                            placeholder="Ej. Sin cebolla, color rojo, entregar empacado, observaci&oacute;n especial..."
+                            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-5 py-4 text-lg text-slate-800 leading-7 placeholder:text-slate-400 resize-y outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200"></textarea>
 
-                        <div>
-                            <h5 class="text-2xl font-bold text-slate-900">
-                                Detalle de la anotaci&oacute;n
-                            </h5>
-                            <p class="text-lg leading-6 text-slate-500">
-                                Esta nota acompa&ntilde;ar&aacute; el producto en la venta actual.
+                        <div class="mt-4 flex min-h-[56px] items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-lg text-slate-600">
+                            <span class="material-symbols-outlined flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xl text-indigo-600">
+                                info
+                            </span>
+                            <p class="m-0 leading-6">
+                                La anotaci&oacute;n solo se aplicar&aacute; a este producto durante la venta.
                             </p>
                         </div>
                     </div>
 
-                    <label for="anotacion" class="block mb-2 text-lg font-bold text-slate-700">
-                        Anotaci&oacute;n
-                    </label>
-                    <textarea
-                        id="anotacion"
-                        rows="6"
-                        placeholder="Ej. Sin cebolla, color rojo, entregar empacado, observaci&oacute;n especial..."
-                        class="
-                            w-full
-                            min-h-[150px]
-                            rounded-2xl
-                            border
-                            border-slate-300
-                            bg-slate-50
-                            px-5
-                            py-4
-                            text-lg
-                            text-slate-800
-                            leading-7
-                            placeholder:text-slate-400
-                            resize-y
-                            outline-none
-                            transition-all
-                            duration-300
-                            focus:border-indigo-500
-                            focus:bg-white
-                            focus:ring-2
-                            focus:ring-indigo-200
-                        "></textarea>
-
-                    <div class="mt-4 flex min-h-[56px] items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-lg text-slate-600">
-                        <span class="material-symbols-outlined flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xl text-indigo-600">
-                            info
-                        </span>
-                        <p class="m-0 leading-6">
-                            La anotaci&oacute;n solo se aplicar&aacute; a este producto durante la venta.
-                        </p>
-                    </div>
                 </div>
             </div>
+
+            <!-- porcentaje de venta -->
             <div class="contenido4 accordion_tab_content">
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 mb-6">
                     <div class="flex items-start gap-4">
@@ -471,18 +401,14 @@
 
                             <div class="space-y-3 text-lg">
                                 <div class="flex items-center justify-between gap-4 rounded-xl bg-white px-4 py-3">
-                                    <span class="text-slate-500">
-                                        Venta
-                                    </span>
+                                    <span class="text-slate-500">Venta</span>
                                     <span id="vistaPreviaVenta" class="font-bold text-slate-900">
                                         $0
                                     </span>
                                 </div>
 
                                 <div class="flex items-center justify-between gap-4 rounded-xl bg-white px-4 py-3">
-                                    <span class="text-slate-500">
-                                        Comisi&oacute;n
-                                    </span>
+                                    <span class="text-slate-500">Comisi&oacute;n</span>
                                     <span id="vistaPreviaPorcentaje" class="font-bold text-indigo-700">
                                         0%
                                     </span>
@@ -509,56 +435,28 @@
             <button type="button" class="btn-md btn-turquoise" style="width:150px; min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:10px 16px;" value="Cancelar">Cancelar</button>
             <button id="aplicarOpcionesProducto" type="button" class="btn-md btn-indigo" style="width:150px; min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:10px 16px;" value="Seleccionar">Seleccionar</button>
         </div>
-</div>
-
+    </div>
 
 
     <script>
         const btnPrecioLibre = document.getElementById('btnMostrarNuevoPrecio');
         const contenedorPrecioLibre = document.getElementById('nuevoPrecioContainer');
         const inputPrecioLibre = document.getElementById('precioLibre');
-
         const textoPrecioLibre = document.getElementById('textoPrecioLibre');
         const iconPrecioLibre = document.getElementById('iconPrecioLibre');
 
         btnPrecioLibre?.addEventListener('click', () => {
             const abierto = contenedorPrecioLibre.classList.contains('max-h-[600px]');
-
-            if (abierto) {
-
-                contenedorPrecioLibre.classList.remove(
-                    'max-h-[600px]',
-                    'opacity-100',
-                    'translate-y-0'
-                );
-
-                contenedorPrecioLibre.classList.add(
-                    'max-h-0',
-                    'opacity-0',
-                    '-translate-y-2'
-                );
-
+            if(abierto){
+                contenedorPrecioLibre.classList.remove('max-h-[600px]', 'opacity-100', 'translate-y-0');
+                contenedorPrecioLibre.classList.add('max-h-0', 'opacity-0', '-translate-y-2');
                 textoPrecioLibre.textContent = 'Definir precio manual';
-
                 iconPrecioLibre.classList.remove('fa-minus');
                 iconPrecioLibre.classList.add('fa-plus');
-
             } else {
-
-                contenedorPrecioLibre.classList.remove(
-                    'max-h-0',
-                    'opacity-0',
-                    '-translate-y-2'
-                );
-
-                contenedorPrecioLibre.classList.add(
-                    'max-h-[600px]',
-                    'opacity-100',
-                    'translate-y-0'
-                );
-
+                contenedorPrecioLibre.classList.remove('max-h-0', 'opacity-0', '-translate-y-2');
+                contenedorPrecioLibre.classList.add('max-h-[600px]', 'opacity-100', 'translate-y-0');
                 textoPrecioLibre.textContent = 'Ocultar precio manual';
-
                 iconPrecioLibre.classList.remove('fa-plus');
                 iconPrecioLibre.classList.add('fa-minus');
 

@@ -8,7 +8,7 @@ use Throwable;
 
 final class ImpresorasConfiguracionService{
 
-    private const CAMPOS_EDITABLES = ['nombre', 'nombrecompartido', 'estacion', 'mm'];
+    private const CAMPOS_EDITABLES = ['nombre', 'nombrecompartido', 'estacion', 'mm', 'copias'];
 
     /** @return ImpresoraModel[] */
     public function listarImpresoras(): array{
@@ -34,7 +34,7 @@ final class ImpresorasConfiguracionService{
     }
 
     public function actualizarImpresora(int $idImpresora, array $datos): array{
-        $this->validarId($idImpresora);
+        if($idImpresora < 1)throw new InvalidArgumentException('Identificador de impresora invalido.', 422);
         try{
             $impresora = ImpresoraModel::find('id', $idImpresora);
             if(!$impresora)throw new InvalidArgumentException('Impresora no encontrada.', 404);
@@ -56,7 +56,7 @@ final class ImpresorasConfiguracionService{
     }
 
     public function eliminarImpresora(int $idImpresora): array{
-        $this->validarId($idImpresora);
+        if($idImpresora <= 1)throw new InvalidArgumentException('Identificador de impresora invalido.', 422);
         try{
             $impresora = ImpresoraModel::find('id', $idImpresora);
             if(!$impresora)throw new InvalidArgumentException('Impresora no encontrada.', 404);
@@ -71,9 +71,6 @@ final class ImpresorasConfiguracionService{
         }
     }
 
-    private function validarId(int $idImpresora): void{
-        if($idImpresora <= 0)throw new InvalidArgumentException('Identificador de impresora invalido.', 422);
-    }
 
     private function obtenerDatosEditables(array $datos): array{
         return array_intersect_key($datos, array_flip(self::CAMPOS_EDITABLES));

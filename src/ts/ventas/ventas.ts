@@ -29,7 +29,7 @@
     const btnTipoFacturador = document.querySelector('#facturador') as HTMLSelectElement; //select del consecutivo o facturador en el modal de pago
     const btnPagar = document.getElementById('btnPagar') as HTMLInputElement;
     
-    let carrito:{id:string, idproducto:string, tipoproducto:string, tipoproduccion:string, idcategoria: string, foto:string, nombreproducto: string, rendimientoestandar:string, costo:string, valorunidad: string, stock: number, promediostock: number, prioridadcomision: string, percentcomision: number, valorcomision: number, subtotal: number, base:number, impuesto:string, valorimp:number, descuento:number, total: number, insumos:insumo[]}[]=[];
+    let carrito:{id:string, idproducto:string, tipoproducto:string, tipoproduccion:string, idcategoria: string, nombreproducto: string, foto:string, anotacion: string, rendimientoestandar:string, costo:string, valorunidad: string, stock: number, promediostock: number, prioridadcomision: string, percentcomision: number, valorcomision: number, subtotal: number, base:number, impuesto:string, valorimp:number, descuento:number, total: number, insumos:insumo[]}[]=[];
     const valorTotal = {porcentgananciauser: 0, valorgananciauser: 0, subtotal: 0, base: 0, valorimpuestototal: 0, dctox100: 0, descuento: 0, idtarifa: 0, valortarifa: 0, total: 0}; //datos global de la venta
     let tarifas:{id:string, idcliente:string, nombre:string, valor:string}[] = []; 
     let indexcarrito:number, nombretarifa:string|undefined='', tipoventa:string="Contado";
@@ -51,7 +51,7 @@
       valorimpuesto: number
     }
     
-    let factimpuestos:Item[] = [], products:productsapi[]=[];
+    let factimpuestos:Item[] = [], products:productsapi[]=[], impresoras:printersApi[];
     const mapMediospago = new Map();
 
     const mediosPagoDBMAP = new Map<string, string>(  //se usa para imprimir los medios de pago en el servidor de impresion
@@ -64,6 +64,15 @@
       POS.gestionOtrosProductos.otrosproductos();
     })();
 
+
+    (async ()=>{
+      try{
+          const respuesta = await fetch("/admin/api/config/allPrinters"); 
+          impresoras = await respuesta.json();
+      }catch(error){
+          console.log(error);
+      }
+    })();
     /*productos.forEach(producto=>{
       producto.addEventListener('click', (e)=>{
         console.log(producto.dataset.id);
@@ -116,7 +125,7 @@
       tr.dataset.indexcarrito = index+'';
       tr.insertAdjacentHTML('afterbegin',    
         `<td class="">
-            <p class="nombreproducto text-xl font-semibold text-slate-800 leading-7 break-words">${uncarrito?.nombreproducto}</p>
+            <p class="nombreproducto text-xl font-semibold text-slate-800 leading-7 break-words">${uncarrito?.nombreproducto} ${uncarrito?.anotacion!=''?': '+uncarrito?.anotacion:''}</p>
         </td>
         <td class="">
           <div class="">
@@ -172,15 +181,16 @@
             break
           }
         
-        var a:{id:string, idproducto:string, tipoproducto:string, tipoproduccion:string, idcategoria: string, nombreproducto: string, rendimientoestandar:string, foto:string, costo:string, valorunidad: string, stock: number, promediostock: number, prioridadcomision:string, percentcomision: number, valorcomision: number, subtotal: number, base:number, impuesto:string, valorimp:number, descuento:number, total:number, insumos:insumo[]} = {
+        var a:{id:string, idproducto:string, tipoproducto:string, tipoproduccion:string, idcategoria: string, nombreproducto: string, foto:string, anotacion:string, rendimientoestandar:string, costo:string, valorunidad: string, stock: number, promediostock: number, prioridadcomision:string, percentcomision: number, valorcomision: number, subtotal: number, base:number, impuesto:string, valorimp:number, descuento:number, total:number, insumos:insumo[]} = {
           id: '',
           idproducto: producto?.id!,
           tipoproducto: producto.tipoproducto,
           tipoproduccion: producto.tipoproduccion,
           idcategoria: producto.idcategoria,
           nombreproducto:`${producto.nombre} ${seleccionUnica?.nombre?'('+seleccionUnica.nombre+')':''}`,
-          rendimientoestandar: producto.rendimientoestandar,
           foto: producto.foto,
+          anotacion: productoConfigurado?.anotacion||'',
+          rendimientoestandar: producto.rendimientoestandar,
           costo: producto.precio_compra,
           valorunidad: precio,
           stock: cantidad,
@@ -213,12 +223,13 @@
 
       // Deben tener la misma cantidad de insumos
       if(productCarrito.insumos.length !== producto2.insumos.length)return false;
+      if(productCarrito.anotacion != (producto2.anotacion||''))return false;
 
       for (const insumo1 of productCarrito.insumos) {
         //const insumo2 = producto2.insumos.find((x:any) => x.id_subproducto == insumo1.id_subproducto);
         const insumo2:any = mapaProduct2.get(insumo1.id_subproducto);
         if (!insumo2)return false;
-        // Comparar selecciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n
+        // Comparar seleccion
         if (Number(insumo1.seleccionado) !== Number(insumo2.seleccionado))
             return false;
         // Comparar cantidad
@@ -301,7 +312,7 @@
     }
 
 
-    function actualizarStockVisible(): void {
+    function actualizarStockVisible(): void {   //ver stock disponible en tarjeta del producto
       const tarjetas = document.querySelectorAll<HTMLElement>('#productos .producto');
       tarjetas.forEach(tarjeta => {
           const idProducto = tarjeta.dataset.id;
@@ -696,8 +707,8 @@
       if(printerBT === '1'){  //solo aplica para impresora principal si es android
         const builder = new InvoiceTicketBuilder2(datainvoice);
         const ticket = await builder.generate(true); //true para version buffer bytes
-        
-        const base64 = bytesToBase64(ticket);
+        const multipleTickets = repeatTicket(ticket, 3);
+        const base64 = bytesToBase64(multipleTickets);
         //const url = `intent://base64,${base64}#Intent;scheme=rawbt;package=ru.a4024.rawbtprinter;end;`;
         //const url = `intent://base64,${base64}#Intent;scheme=rawbt;package=ru.a4024.rawbtprinter;end;`;
         //window.location.href = url;
@@ -717,12 +728,18 @@
       }
 
       if(printerBT !== '1'){
+        const id = Number(btnCaja.selectedOptions[0]?.dataset.idprintercaja);
+        const printercaja = Number.isInteger(id)&&id>0?id:1;
+        const printer = impresoras.find(imp => imp.id === String(printercaja));
+        const copias = Number(printer?.copias);
+
         const dataPrinter = {
           businessId: datainvoice.host,
           sucursal: datainvoice.sucursal,
-          printerName: 'CAJA',
+          printerName: printer?.nombrecompartido??'CAJA',
           tipoTicket: 'ticket',
-          content: datainvoice
+          content: datainvoice,
+          copias: (Number.isInteger(copias)&&copias>0&&copias<10) ? copias : 1
         };
 
         console.log(dataPrinter);
@@ -746,6 +763,16 @@
         window.open("/admin/printPDFPOS?id=" + idfactura, "_blank");  //llama a printcontrolador.php
       }, 1000);
 
+    }
+
+
+    function repeatTicket(ticket: Uint8Array, copies: number = 1): Uint8Array{
+        if(!Number.isInteger(copies) || copies < 1)
+            throw new Error('La cantidad de copias debe ser un entero positivo');
+        if(copies === 1)return ticket;
+        const result = new Uint8Array(ticket.length * copies);
+        for(let i = 0; i < copies; i++)result.set(ticket, i * ticket.length);
+        return result;
     }
 
     

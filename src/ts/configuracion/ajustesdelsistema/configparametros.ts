@@ -8,6 +8,7 @@
     const medidaFuenteDatosFactura = document.querySelector('#medidaFuenteDatosFactura') as HTMLSelectElement;
     const medidaFuenteSeccionClienteFactura = document.querySelector('#medidaFuenteSeccionClienteFactura') as HTMLSelectElement;
     const medidaFuenteProductosFactura = document.querySelector('#medidaFuenteProductosFactura') as HTMLSelectElement;
+    const numeroCopiasPrinterBtAndroid = document.querySelector('#numeroCopiasPrinterBtAndroid') as HTMLSelectElement;
     
     
     const resaltarParametroGuardado = (elemento:HTMLElement|null)=>{
@@ -90,6 +91,8 @@
     medidaFuenteSeccionClienteFactura?.addEventListener('input', parametrosSistemaTipoSelect);
     //////////////////   Indicadores de caja   /////////////////////
     medidaFuenteProductosFactura?.addEventListener('input', parametrosSistemaTipoSelect);
+    //////////////////   Select de numero de copias de impresion por bt android   /////////////////////
+    numeroCopiasPrinterBtAndroid?.addEventListener('input', parametrosSistemaTipoSelect);
 
 
     function parametrosSistemaTipoSelect(e:Event){

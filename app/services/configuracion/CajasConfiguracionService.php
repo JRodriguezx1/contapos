@@ -13,7 +13,7 @@ use Throwable;
 
 final class CajasConfiguracionService{
 
-    private const CAMPOS_EDITABLES = ['idemisor', 'idtipoconsecutivo', 'nombre'];
+    private const CAMPOS_EDITABLES = ['idemisor', 'idtipoconsecutivo', 'idprintercaja', 'nombre'];
 
     /** @return CajaModel[] */
     public function listarCajas(int $idSucursal): array{

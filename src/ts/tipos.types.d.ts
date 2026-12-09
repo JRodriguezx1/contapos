@@ -38,6 +38,7 @@ type productsapi = {
       uso:string,
       fabricante: string,
       garantia: string,
+      anotacion: string|undefined,
       stock: string,
       stockminimo: string,
       promediostock?:string,
@@ -95,8 +96,9 @@ interface CarritoItem {
     tipoproducto: string;
     tipoproduccion: string;
     idcategoria?: string;
-    foto: string;
     nombreproducto: string;
+    foto: string;
+    anotacion: string;
     rendimientoestandar: string;
     costo: string;
     valorunidad: number;
@@ -175,3 +177,15 @@ interface divisa {
     codigo: string,
     simbolo: string
 }
+
+
+type printersApi = {
+    id:string,
+    nombre: string,
+    nombrecompartido: string,
+    estacion: string,
+    mm: string,
+    estado: string,
+    copias: string,
+    created_at: string
+};

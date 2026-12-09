@@ -177,6 +177,7 @@
                     tipoproduccion: productoConfigurado?.tipoproduccion!,
                     idcategoria: productoConfigurado?.idcategoria!,
                     nombreproducto: productoConfigurado?.nombre!,
+                    anotacion: '',
                     rendimientoestandar: productoConfigurado?.rendimientoestandar!,
                     foto: productoConfigurado?.foto!,
                     costo: productoConfigurado?.precio_compra!,

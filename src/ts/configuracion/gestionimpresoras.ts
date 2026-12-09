@@ -10,24 +10,16 @@
     let tablaImpresoras: any;
     let filaSeleccionada: any = null;
 
-    type printersApi = {
-      id:string,
-      nombre: string,
-      nombrecompartido: string,
-      estacion: string,
-      mm: string,
-      estado: string,
-      created_at: string
-    };
+    
 
     let impresoras:printersApi[]=[], unPrinter:printersApi|undefined;
 
     (async ()=>{
-      try {
+      try{
           const url = "/admin/api/config/allPrinters"; //llamado a la API REST y se trae todos las impresoras
           const respuesta = await fetch(url); 
-          impresoras = await respuesta.json(); 
-      } catch (error) {
+          impresoras = await respuesta.json();
+      }catch (error){
           console.log(error);
       }
     })();
@@ -75,6 +67,7 @@
       (document.querySelector('#nombreCompartido')as HTMLInputElement).value = unPrinter.nombrecompartido!;
       (document.querySelector('#anchoPapel')as HTMLInputElement).value = unPrinter.mm!;
       (document.querySelector('#estacion')as HTMLInputElement).value = unPrinter.estacion!;
+      (document.querySelector('#copias')as HTMLInputElement).value = unPrinter.copias;
       miDialogoIMpresora.showModal();
       document.addEventListener("click", cerrarDialogoExterno);
     }
@@ -94,6 +87,7 @@
         datos.append('nombrecompartido', $('#nombreCompartido').val()as string);
         datos.append('mm', $('#anchoPapel').val()as string);
         datos.append('estacion', $('#estacion').val()as string);
+        datos.append('copias', $('#copias').val()as string);
         try {
             const url = "/admin/api/config/"+urlApi;
             const respuesta = await fetch(url, {method: 'POST', body: datos}); 
@@ -141,6 +135,7 @@
         renderBadgeImpresora(impresora?.estacion, 'station'),
         renderBadgeImpresora(`${impresora?.mm ?? ''} mm`, 'paper'),
         renderEstadoImpresora(impresora?.estado),
+         renderBadgeImpresora(`${Number(impresora?.copias) > 1 ? impresora?.copias+' Copias': impresora?.copias+' Copia'}`, 'station'),
         `<div class="acciones-btns" id="${escapeHtmlImpresora(impresora?.id)}" data-impresora="${escapeHtmlImpresora(impresora?.nombre)}">
             <button class="btn-md btn-turquoise editarImpresora"><i class="fa-solid fa-pen-to-square"></i></button>
             <button class="btn-md btn-red eliminarImpresora"><i class="fa-solid fa-trash-can"></i></button>
